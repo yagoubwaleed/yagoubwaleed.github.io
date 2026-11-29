@@ -28,15 +28,18 @@ export const SECTIONS = [
         ['Based in', 'Seattle & Bay Area'],
       ],
       body: `
-        <p>I'm very excited about building highly generalizable pretrained policies that make adapting to new
-        tasks lightning fast. Everyone has their own belief about what matters most, and I don't claim any
-        authority on what the biggest problem worth solving is, but I'm certain quick adaptation would be incredibly
-        useful for deploying generalist robots in real settings. Pretraining is a big part of the recipe we can
-        tinker with to get there.</p>
-        <p>I don't love statements like this, since they obscure how excited I am about pretty much everything else.
-        I'm also really interested in dexterity, sensing, full-stack robotics, generative modeling for robotics,
-        and much more. If you want someone to talk about any of it with, I'm always down to chat and learn, so
-        reach out!</p>
+        <p>I'm very excited about making real-world reinforcement learning on pretrained robot policies
+        dramatically more efficient. I think a big part of getting there is rethinking both how we pretrain these
+        policies and how we subsequently optimize them. Pretraining should go beyond simply reproducing
+        demonstrations, and instead produce policies whose behaviors are easy to explore, steer, and improve. At the
+        same time, there's a lot left to figure out about how to make the most of limited real-world experience,
+        particularly when it comes to exploration and credit assignment. I think making progress on both fronts
+        could make adapting robots to new tasks lightning fast, which would be incredibly useful for deploying
+        generalist robots in the real world.</p>
+        <p>I don't love research statements like this, since they obscure how excited I am about pretty much
+        everything else. I'm also really interested in dexterity, sensing, full-stack robotics, generative modeling
+        for robotics, and much more. If you want someone to talk about any of it with, I'm always down to chat and
+        learn, so reach out!</p>
         <p>I've also spent two summers as a software engineering intern at Amazon, and I've been a teaching
         assistant for UW's CSE 351.</p>`,
     },
