@@ -44,7 +44,7 @@ function sectionRow(s) {
        ${s.items.length ? s.items.map((it) => itemRow(s, it)).join('') : `<p class="empty">${s.empty || 'Nothing here yet.'}</p>`}`;
   return `
     <details class="section" data-route="${s.id}">
-      <summary>${TITLES[s.id] ? hand(s.id, s.title, 0.24) : s.title}</summary>
+      <summary>${TITLES[s.id] ? hand(s.id, s.title, 0.22) : s.title}</summary>
       <div class="section-body">${inner}</div>
     </details>`;
 }
@@ -52,10 +52,10 @@ function sectionRow(s) {
 page.innerHTML = `
   <figure class="gallery"><img alt="" /><figcaption></figcaption></figure>
   <div class="masthead">
-    <h1 class="name">${hand('name', PROFILE.name, 0.34)}</h1>
+    <h1 class="name">${hand('name', PROFILE.name, 0.3)}</h1>
     <div class="hello" aria-hidden="true"><img class="globe" src="img/globe.png" alt="" width="44" height="44" /><img class="einstein" src="img/einstein.png" alt="" height="48" /></div>
   </div>
-  <div class="intro">${PROFILE.intro.map((l) => `<p>${l}</p>`).join('')}</div>
+  <div class="intro">${PROFILE.intro.map((l) => `<p>${l}</p>`).join(' ')}</div>
   <div class="sections">${SECTIONS.map(sectionRow).join('')}</div>`;
 
 // the banner: flick through the gallery, holding still while hovered. Each image is fetched
@@ -79,7 +79,7 @@ page.innerHTML = `
       const n = (i + step) % GALLERY.length;
       if (ready[n]) { i = n; show(GALLERY[n]); return; }
     }
-  }, slow ? 4000 : 550);
+  }, slow ? 4000 : 300);
 }
 
 // open whatever the address points at
