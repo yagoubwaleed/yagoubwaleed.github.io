@@ -200,7 +200,7 @@ export const SECTIONS = [
   },
   {
     id: 'fun', title: 'Just for fun', icon: 'sparkle', place: 'fun',
-    intro: "Things I like when I'm not training policies. Each one has its own spot in my world.",
+    intro: "Things I like when I'm not training policies.",
     // Each item can set its own `place` (fun-1, fun-2, fun-3 are free spots on the map).
     items: [],
     empty: 'Coming soon.',
