@@ -4,9 +4,9 @@
 export const PROFILE = {
   name: 'Waleed Yagoub',
   intro: [
-    "I'm Waleed, I study robot learning at the University of Washington.",
-    'I work on making generative policies easy to steer and adapt.',
-    '<strong>Welcome to my world! :)</strong>',
+    "Hi! I'm Waleed, I study robot learning at the University of Washington.",
+    'I love art and history, so I let myself have some fun with this website.',
+    '<strong>Welcome and enjoy! :)</strong>',
   ],
 };
 
