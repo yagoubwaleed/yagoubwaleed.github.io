@@ -280,6 +280,11 @@
           -webkit-mask: var(--src) no-repeat left center / contain; mask: var(--src) no-repeat left center / contain; }
     .name { margin: 0 0 22px; line-height: 0; color: var(--text); }
     details.section > summary { padding: 14px 0; }
+    .gallery { position: relative; margin: 0 0 34px; aspect-ratio: 31 / 11; border-radius: 6px; overflow: hidden; background: var(--raised); }
+    .gallery img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .gallery img:not([src]) { visibility: hidden; }
+    .gallery figcaption { position: absolute; left: 10px; bottom: 8px; padding: 3px 8px; border-radius: 4px; font-size: 11.5px; color: #f3e6e6; background: rgba(15, 13, 13, 0.62); opacity: 0; transition: opacity 0.2s; }
+    .gallery:hover figcaption { opacity: 1; }
     .masthead { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 26px; }
     .masthead .name { margin: 0; }
     .hello { display: flex; align-items: center; gap: 12px; }

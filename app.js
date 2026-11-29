@@ -2,7 +2,7 @@
 // Inside a section, each item (a paper, a role) is its own collapsible row too. ?p=section or
 // ?p=section/item opens straight to that row, and opening a row updates the address.
 import './settings.js';
-import { PROFILE, SECTIONS } from './content.js';
+import { PROFILE, SECTIONS, GALLERY } from './content.js';
 
 const page = document.getElementById('page');
 // Handwritten titles (img/titles/*.png, black ink on transparent). Each is drawn as a mask
@@ -50,12 +50,37 @@ function sectionRow(s) {
 }
 
 page.innerHTML = `
+  <figure class="gallery"><img alt="" /><figcaption></figcaption></figure>
   <div class="masthead">
     <h1 class="name">${hand('name', PROFILE.name, 0.34)}</h1>
     <div class="hello" aria-hidden="true"><img class="globe" src="img/globe.png" alt="" width="44" height="44" /><img class="einstein" src="img/einstein.png" alt="" height="48" /></div>
   </div>
   <div class="intro">${PROFILE.intro.map((l) => `<p>${l}</p>`).join('')}</div>
   <div class="sections">${SECTIONS.map(sectionRow).join('')}</div>`;
+
+// the banner: flick through the gallery, holding still while hovered. Each image is fetched
+// ahead of its turn, and the flicker only moves on to images that have finished loading.
+{
+  const fig = page.querySelector('.gallery'), img = fig.querySelector('img'), cap = fig.querySelector('figcaption');
+  const slow = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ready = [];
+  let i = 0, held = false;
+  const show = ([key, caption]) => { img.src = `img/gallery/${key}.jpg`; img.alt = caption; cap.textContent = caption; };
+  GALLERY.forEach((g, n) => {
+    const pre = new Image();
+    pre.onload = () => { ready[n] = true; if (n === 0) show(g); };
+    pre.src = `img/gallery/${g[0]}.jpg`;
+  });
+  fig.addEventListener('mouseenter', () => { held = true; });
+  fig.addEventListener('mouseleave', () => { held = false; });
+  setInterval(() => {
+    if (held || document.hidden) return;
+    for (let step = 1; step <= GALLERY.length; step++) {
+      const n = (i + step) % GALLERY.length;
+      if (ready[n]) { i = n; show(GALLERY[n]); return; }
+    }
+  }, slow ? 4000 : 550);
+}
 
 // open whatever the address points at
 const [ps, pi] = (new URLSearchParams(location.search).get('p') || '').split('/');

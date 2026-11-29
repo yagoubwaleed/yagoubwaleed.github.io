@@ -10,6 +10,40 @@ export const PROFILE = {
   ],
 };
 
+// Banner gallery at the top: public-domain art and science, via Wikimedia Commons.
+export const GALLERY = [
+  ['wave', 'The Great Wave off Kanagawa · Hokusai, c. 1831'],
+  ['earthrise', 'Earthrise · Apollo 8, 1968'],
+  ['athens', 'The School of Athens · Raphael, 1511'],
+  ['vitruvian', 'Vitruvian Man · Leonardo da Vinci, c. 1490'],
+  ['pillars', 'Pillars of Creation · James Webb Space Telescope, 2022'],
+  ['wanderer', 'Wanderer above the Sea of Fog · Caspar David Friedrich, 1818'],
+  ['flight', 'First powered flight · Wright brothers, Kitty Hawk, 1903'],
+  ['adam', 'The Creation of Adam · Michelangelo, c. 1512'],
+  ['galileo', 'Sketches of the Moon · Galileo Galilei, 1609'],
+  ['starry', 'The Starry Night · Vincent van Gogh, 1889'],
+  ['orrery', 'A Philosopher Lecturing on the Orrery · Joseph Wright of Derby, c. 1766'],
+  ['moon', 'Buzz Aldrin on the Moon · Apollo 11, 1969'],
+  ['babel', 'The Tower of Babel · Pieter Bruegel the Elder, 1563'],
+  ['cajal', 'Neurons of the cortex · Santiago Ramón y Cajal, c. 1899'],
+  ['venus', 'The Birth of Venus · Sandro Botticelli, c. 1485'],
+  ['deepfield', 'Hubble Ultra Deep Field · Hubble Space Telescope, 2004'],
+  ['airpump', 'An Experiment on a Bird in the Air Pump · Joseph Wright of Derby, 1768'],
+  ['flammarion', 'The Flammarion engraving · 1888'],
+  ['temeraire', 'The Fighting Temeraire · J. M. W. Turner, 1839'],
+  ['copernicus', 'Planisphaerium Copernicanum · Andreas Cellarius, 1660'],
+  ['solvay', 'Fifth Solvay Conference · Brussels, 1927'],
+  ['haeckel', 'Discomedusae · Ernst Haeckel, Art Forms in Nature, 1904'],
+  ['socrates', 'The Death of Socrates · Jacques-Louis David, 1787'],
+  ['tesla', "Tesla's laboratory · Colorado Springs, 1899"],
+  ['anatomy', 'The Anatomy Lesson of Dr Nicolaes Tulp · Rembrandt, 1632'],
+  ['darwin', '"I think" · Charles Darwin\'s first tree of life, 1837'],
+  ['garden', 'The Garden of Earthly Delights · Hieronymus Bosch, c. 1500'],
+  ['bluemarble', 'The Blue Marble · Apollo 17, 1972'],
+  ['monet', 'Impression, Sunrise · Claude Monet, 1872'],
+  ['pearl', 'Girl with a Pearl Earring · Johannes Vermeer, c. 1665'],
+];
+
 export const SECTIONS = [
   {
     id: 'about', title: 'About', icon: 'person', place: 'about',
