@@ -24,7 +24,6 @@ export const GALLERY = [
   ['moon', 'Buzz Aldrin on the Moon · Apollo 11, 1969'],
   ['babel', 'The Tower of Babel · Pieter Bruegel the Elder, 1563'],
   ['cajal', 'Neurons of the cortex · Santiago Ramón y Cajal, c. 1899'],
-  ['venus', 'The Birth of Venus · Sandro Botticelli, c. 1485'],
   ['deepfield', 'Hubble Ultra Deep Field · Hubble Space Telescope, 2004'],
   ['airpump', 'An Experiment on a Bird in the Air Pump · Joseph Wright of Derby, 1768'],
   ['flammarion', 'The Flammarion engraving · 1888'],
