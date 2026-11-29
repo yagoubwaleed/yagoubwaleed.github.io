@@ -75,15 +75,15 @@ export const SECTIONS = [
         id: 'dsrl',
         title: 'DSRL',
         tagline: 'Steering diffusion policies with latent space RL',
-        summary: '<strong>CoRL 2025 Oral</strong>, <strong>Best Paper Nominee</strong>',
+        summary: '<strong>CoRL 2025 Oral</strong>, <strong>Best Paper Finalist</strong>',
         page: {
           title: 'Steering Your Diffusion Policy with Latent Space Reinforcement Learning',
-          meta: '<strong>CoRL 2025 Oral</strong> · <strong>Best Paper Nominee</strong>',
+          meta: '<strong>CoRL 2025 Oral</strong> · <strong>Best Paper Finalist</strong>',
           pills: [
             { label: 'Paper', href: 'https://arxiv.org/abs/2506.15799', primary: true },
             { label: 'Project page', href: 'https://diffusion-steering.github.io' },
           ],
-          facts: [['Venue', 'CoRL 2025'], ['Recognition', '<strong>CoRL 2025 Oral</strong>, <strong>Best Paper Nominee</strong>'], ['Authorship', 'Co-author']],
+          facts: [['Venue', 'CoRL 2025'], ['Recognition', '<strong>CoRL 2025 Oral</strong>, <strong>Best Paper Finalist</strong>'], ['Authorship', 'Co-author']],
           body: `
             <p>Instead of fine-tuning a diffusion policy's weights, DSRL runs reinforcement learning over its
             input noise, learning which noise to sample to get better actions. That makes real-world policy
