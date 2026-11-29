@@ -52,16 +52,17 @@ export const SECTIONS = [
         id: 'learning-flows',
         title: 'Flow Pretraining',
         tagline: 'Regularization for efficient downstream steering',
-        summary: '<strong>In-Progress, CoRL 2026 2x Workshop Orals</strong>',
+        summary: '<strong>In submission, RSS 2027 · CoRL 2026 2x Workshop Orals</strong>',
         page: {
           title: 'Learning Flows for Efficient Policy Finetuning',
-          meta: 'In progress · CoRL 2026 workshops, two <strong>Orals</strong>',
+          meta: 'In submission, RSS 2027 · CoRL 2026 workshops, two <strong>Orals</strong>',
           pills: [
+            { label: 'Project page', href: 'https://weirdlabuw.github.io/lipschitz-flows/#intro', primary: true },
             { label: 'CSIR workshop', href: 'https://csircorl.github.io/website/' },
             { label: 'R2RL workshop · Oral', href: 'https://r2rl-workshop.github.io/' },
             { label: 'Pretrain to Adapt workshop · Oral', href: 'https://corl2026-robotcl.github.io/index.html' },
           ],
-          facts: [['Status', 'In progress'], ['Workshops', 'CoRL 2026: CSIR; R2RL (<strong>Oral</strong>); Pretrain to Adapt (<strong>Oral</strong>)'], ['Authorship', 'Co-first author (ordered by coin flip)']],
+          facts: [['Status', 'In submission, RSS 2027'], ['Workshops', 'CoRL 2026: CSIR; R2RL (<strong>Oral</strong>); Pretrain to Adapt (<strong>Oral</strong>)'], ['Authorship', 'Co-first author (ordered by coin flip)']],
           body: `
             <p>Flow policies learn a map from noise to actions whose geometry is often badly behaved, which makes
             them hard to steer after pretraining. We propose a pretraining objective that corrects this geometry.</p>
