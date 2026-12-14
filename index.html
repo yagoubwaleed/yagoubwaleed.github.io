@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -15,15 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
-    :root {   /* dark: black page, dusty pink text */
-      --bg: #0f0d0d;
-      --text: #e3c4c4;
-      --muted: #a8908f;
-      --faint: #6e5d5d;
-      --line: #2b2323;
-      --raised: #1c1717;
-    }
-    :root[data-theme="light"] {   /* light: dusty pink page, black text */
+    :root {   /* dusty pink page, black text */
       --bg: #e3c4c4;
       --text: #0f0d0d;
       --muted: #4f3f3f;
@@ -35,16 +27,6 @@
     html, body { margin: 0; background: var(--bg); color: var(--text); }
     body { font: 15px/1.55 "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     a { color: inherit; }
-    @keyframes rise { from { opacity: 0; transform: translateY(4px); } }
-
-    /* ---------- Theme toggle, top right ---------- */
-    .corner-tools { position: fixed; top: 14px; right: 14px; z-index: 10; }
-    .rail-btn {
-      width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%;
-      background: none; color: var(--muted); cursor: pointer; transition: color .15s, background .15s;
-    }
-    .rail-btn svg { width: 18px; height: 18px; }
-    .rail-btn:hover { color: var(--text); background: var(--raised); }
 
     /* ---------- The page ---------- */
     #page { max-width: 600px; margin: 0 auto; padding: 72px 24px 120px; }
@@ -69,31 +51,21 @@
     .intro p { display: inline; margin: 0; }
     .intro strong { font-weight: 500; }
 
-    /* sections: handwritten titles in rows of equal height */
-    .sections { border-top: 1px solid var(--line); }
-    details.section { border-bottom: 1px solid var(--line); }
-    details > summary { list-style: none; cursor: pointer; }
-    details > summary::-webkit-details-marker { display: none; }
-    details.section > summary {
-      display: flex; justify-content: space-between; align-items: center; height: 62px;
-      color: var(--muted); transition: color .15s;
-    }
-    details.section > summary::after { content: '+'; font-size: 20px; line-height: 1; color: var(--faint); transition: transform .2s; }
-    details.section[open] > summary::after { transform: rotate(45deg); }
-    details.section > summary:hover, details.section[open] > summary { color: var(--text); }
-    .section-body { padding: 4px 0 30px; animation: rise .3s ease both; }
+    /* sections: a handwritten title over its contents, all laid out in full */
+    .section { padding-top: 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+    .section + .section { margin-top: 56px; }
+    .section-head { margin: 0 0 22px; line-height: 0; }
     .lede { margin: 0 0 24px; color: var(--muted); }
     .empty { margin: 0; color: var(--muted); }
 
     /* items: a paper or a role, each opening in place */
-    details.item + details.item { margin-top: 18px; }
-    details.item > summary { line-height: 1.5; }
+    .item + .item { margin-top: 34px; }
+    .item-head { margin: 0; font-size: inherit; font-weight: 400; line-height: 1.5; }
     .item-title { font-weight: 500; }
-    details.item > summary:hover .item-title { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--faint); }
     .item-tag { color: var(--muted); }
     .item-sum { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted); }
     .item-sum strong { font-weight: 500; color: var(--text); }
-    .item-body { margin: 16px 0 6px; padding-left: 16px; border-left: 1px solid var(--line); animation: rise .3s ease both; }
+    .item-body { margin: 14px 0 0; padding-left: 16px; border-left: 1px solid var(--line); }
     .item-body > .meta { display: none; }   /* already shown in the row above */
     .item-body > :first-child, .item-body > .meta + * { margin-top: 0; }
 
@@ -123,10 +95,10 @@
     .body h3:first-child { margin-top: 0; }
 
     /* the full gallery, under Just for fun */
-    .image-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; }
+    .image-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 12px; }
     .image-grid figure { margin: 0; }
     .image-grid img { display: block; width: 100%; aspect-ratio: 31 / 11; object-fit: cover; border-radius: 4px; background: var(--raised); }
-    .image-grid figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+    .image-grid figcaption { margin-top: 5px; font-size: 11.5px; line-height: 1.35; color: var(--muted); }
 
     @media (max-width: 600px) {
       #page { padding: 60px 16px 80px; }
@@ -135,8 +107,8 @@
       .globe { width: 32px; height: 32px; }
       .einstein { height: 36px; }
       .intro { font-size: 17px; margin-bottom: 40px; }
-      details.section > summary { height: 56px; }
-      .image-grid { grid-template-columns: 1fr; }
+      .section + .section { margin-top: 44px; }
+      .image-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -144,8 +116,6 @@
   </style>
 </head>
 <body>
-  <div id="rail-tools" class="corner-tools"></div>
-
   <main id="page"></main>
 
   <script type="module" src="app.js"></script>

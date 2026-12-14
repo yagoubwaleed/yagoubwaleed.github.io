@@ -1,12 +1,10 @@
-// One centred page: the welcome, then each section as a collapsible row (all start closed).
-// Inside a section, each item (a paper, a role) is its own collapsible row too. ?p=section or
-// ?p=section/item opens straight to that row, and opening a row updates the address.
-import './settings.js';
+// One centred page: the welcome, then every section laid out in full, one after another.
+// ?p=section or ?p=section/item scrolls straight to that section or item.
 import { PROFILE, SECTIONS, GALLERY } from './content.js';
 
 const page = document.getElementById('page');
 // Handwritten titles (img/titles/*.png, black ink on transparent). Each is drawn as a mask
-// filled with the text colour, so it follows light/dark and hover like ordinary text.
+// filled with the text colour, so it takes the ink colour like ordinary text.
 const TITLES = { name: [871, 197], about: [339, 104], research: [458, 122], experience: [516, 139], teaching: [1290, 165], fun: [868, 146], blog: [1072, 165] };
 const hand = (key, text, scale) => {
   const [w, h] = TITLES[key];
@@ -28,13 +26,13 @@ function pageBody({ meta, pills = [], facts = [], body = '' }) {
 
 function itemRow(s, it) {
   return `
-    <details class="item" data-route="${s.id}/${it.id}">
-      <summary>
+    <article class="item" data-route="${s.id}/${it.id}">
+      <h3 class="item-head">
         <span class="item-title">${it.title}</span>${it.tagline ? `<span class="item-tag">: ${it.tagline}</span>` : ''}
         ${it.summary ? `<span class="item-sum">${it.summary}</span>` : ''}
-      </summary>
+      </h3>
       <div class="item-body">${it.page ? pageBody(it.page) : ''}</div>
-    </details>`;
+    </article>`;
 }
 
 function sectionRow(s) {
@@ -43,10 +41,10 @@ function sectionRow(s) {
     : `${s.intro ? `<p class="lede">${s.intro}</p>` : ''}
        ${s.items.length ? s.items.map((it) => itemRow(s, it)).join('') : `<p class="empty">${s.empty || 'Nothing here yet.'}</p>`}`;
   return `
-    <details class="section" data-route="${s.id}">
-      <summary>${TITLES[s.id] ? hand(s.id, s.title, 0.22) : s.title}</summary>
+    <section class="section" id="${s.id}">
+      <h2 class="section-head">${TITLES[s.id] ? hand(s.id, s.title, 0.22) : s.title}</h2>
       <div class="section-body">${inner}</div>
-    </details>`;
+    </section>`;
 }
 
 page.innerHTML = `
@@ -82,19 +80,7 @@ page.innerHTML = `
   }, slow ? 4000 : 300);
 }
 
-// open whatever the address points at
+// scroll to whatever the address points at
 const [ps, pi] = (new URLSearchParams(location.search).get('p') || '').split('/');
-const openSec = page.querySelector(`details.section[data-route="${ps}"]`);
-if (openSec) {
-  openSec.open = true;
-  const openItem = pi && openSec.querySelector(`details.item[data-route="${ps}/${pi}"]`);
-  if (openItem) openItem.open = true;
-  (openItem || openSec).scrollIntoView({ block: 'start' });
-}
-// keep the address in step with the most recently opened row
-page.addEventListener('toggle', (e) => {
-  const d = e.target;
-  if (!(d instanceof HTMLDetailsElement)) return;
-  const route = d.open ? d.dataset.route : d.dataset.route.split('/').slice(0, -1).join('/');
-  history.replaceState(null, '', route ? `?p=${route}` : location.pathname);
-}, true);
+const target = (pi && page.querySelector(`.item[data-route="${ps}/${pi}"]`)) || (ps && document.getElementById(ps));
+if (target) target.scrollIntoView({ block: 'start' });
