@@ -11,41 +11,43 @@ export const PROFILE = {
 };
 
 // Banner gallery at the top: art and science, mostly public domain via Wikimedia Commons, plus photos from Unsplash.
+// Each image is stored whole; the optional number is how far down (0-100%) the banner frames it, to keep the subject in view.
 export const GALLERY = [
-  ['earthrise', 'Earthrise · Apollo 8, 1968'],
-  ['neo', 'NEO, a humanoid robot at home in a kitchen · 1X'],
-  ['athens', 'The School of Athens · Raphael, 1511'],
-  ['spacewalk', 'An astronaut floats free in space · NASA'],
+  ['earthrise', 'Earthrise · Apollo 8, 1968', 55],
+  ['neo', 'NEO, a humanoid robot at home in a kitchen · 1X', 30],
+  ['figure', 'A Figure humanoid robot watering a plant · Figure AI', 20],
+  ['athens', 'The School of Athens · Raphael, 1511', 65],
+  ['spacewalk', 'An astronaut floats free in space · NASA', 38],
   ['launch', 'Space Shuttle Columbia lifts off · NASA, Kennedy Space Center'],
-  ['wanderer', 'Wanderer above the Sea of Fog · Caspar David Friedrich, 1818'],
+  ['wanderer', 'Wanderer above the Sea of Fog · Caspar David Friedrich, 1818', 40],
   ['seaside', 'A seaside town at dusk · photo by Nikita Pishchugin'],
-  ['flight', 'First powered flight · Wright brothers, Kitty Hawk, 1903'],
+  ['flight', 'First powered flight · Wright brothers, Kitty Hawk, 1903', 40],
   ['galileo', 'Sketches of the Moon · Galileo Galilei, 1609'],
-  ['starry', 'The Starry Night · Vincent van Gogh, 1889'],
-  ['orrery', 'A Philosopher Lecturing on the Orrery · Joseph Wright of Derby, c. 1766'],
-  ['moon', 'Buzz Aldrin on the Moon · Apollo 11, 1969'],
+  ['starry', 'The Starry Night · Vincent van Gogh, 1889', 40],
+  ['orrery', 'A Philosopher Lecturing on the Orrery · Joseph Wright of Derby, c. 1766', 60],
+  ['moon', 'Buzz Aldrin on the Moon · Apollo 11, 1969', 10],
   ['ywing', 'A Y-Wing from Star Wars · photo by Juan Lodola'],
-  ['babel', 'The Tower of Babel · Pieter Bruegel the Elder, 1563'],
+  ['babel', 'The Tower of Babel · Pieter Bruegel the Elder, 1563', 50],
   ['cajal', 'Neurons of the cortex · Santiago Ramón y Cajal, c. 1899'],
-  ['deepfield', 'Hubble Ultra Deep Field · Hubble Space Telescope, 2004'],
-  ['nebula', 'A glowing nebula of gas and dust · NASA'],
-  ['airpump', 'An Experiment on a Bird in the Air Pump · Joseph Wright of Derby, 1768'],
-  ['flammarion', 'The Flammarion engraving · 1888'],
-  ['temeraire', 'The Fighting Temeraire · J. M. W. Turner, 1839'],
+  ['deepfield', 'Hubble Ultra Deep Field · Hubble Space Telescope, 2004', 50],
+  ['nebula', 'A glowing nebula of gas and dust · NASA', 50],
+  ['airpump', 'An Experiment on a Bird in the Air Pump · Joseph Wright of Derby, 1768', 45],
+  ['flammarion', 'The Flammarion engraving · 1888', 50],
+  ['temeraire', 'The Fighting Temeraire · J. M. W. Turner, 1839', 55],
   ['sunset', 'The sun setting over the sea · photo by Uliana Semenova'],
-  ['copernicus', 'Planisphaerium Copernicanum · Andreas Cellarius, 1660'],
-  ['solvay', 'Fifth Solvay Conference · Brussels, 1927'],
+  ['copernicus', 'Planisphaerium Copernicanum · Andreas Cellarius, 1660', 50],
+  ['solvay', 'Fifth Solvay Conference · Brussels, 1927', 70],
   ['pluto', 'Pluto, seen up close · NASA'],
-  ['haeckel', 'Discomedusae · Ernst Haeckel, Art Forms in Nature, 1904'],
-  ['socrates', 'The Death of Socrates · Jacques-Louis David, 1787'],
-  ['tesla', "Tesla's laboratory · Colorado Springs, 1899"],
-  ['clouds', 'The whole Earth\'s clouds laid flat over a world map · NASA'],
-  ['anatomy', 'The Anatomy Lesson of Dr Nicolaes Tulp · Rembrandt, 1632'],
+  ['haeckel', 'Discomedusae · Ernst Haeckel, Art Forms in Nature, 1904', 10],
+  ['socrates', 'The Death of Socrates · Jacques-Louis David, 1787', 55],
+  ['tesla', "Tesla's laboratory · Colorado Springs, 1899", 50],
+  ['clouds', 'The whole Earth\'s clouds laid flat over a world map · NASA', 50],
+  ['anatomy', 'The Anatomy Lesson of Dr Nicolaes Tulp · Rembrandt, 1632', 35],
   ['darwin', '"I think" · Charles Darwin\'s first tree of life, 1837'],
   ['garden', 'The Garden of Earthly Delights · Hieronymus Bosch, c. 1500'],
-  ['bluemarble', 'The Blue Marble · Apollo 17, 1972'],
+  ['bluemarble', 'The Blue Marble · Apollo 17, 1972', 50],
   ['monet', 'Impression, Sunrise · Claude Monet, 1872'],
-  ['pearl', 'Girl with a Pearl Earring · Johannes Vermeer, c. 1665'],
+  ['pearl', 'Girl with a Pearl Earring · Johannes Vermeer, c. 1665', 38],
 ];
 
 export const SECTIONS = [
@@ -66,19 +68,12 @@ export const SECTIONS = [
         ['Based in', 'Seattle & Bay Area'],
       ],
       body: `
-        <p>I'm very excited about making real-world reinforcement learning on pretrained robot policies
-        dramatically more efficient. I think a big part of getting there is rethinking both how we pretrain these
-        policies and how we subsequently optimize them. Pretraining should go beyond simply reproducing
-        demonstrations, and instead produce policies whose behaviors are easy to explore, steer, and improve. At the
-        same time, there's a lot left to figure out about how to make the most of limited real-world experience,
-        particularly when it comes to exploration and credit assignment. I think making progress on both fronts
-        could make adapting robots to new tasks lightning fast, which would be incredibly useful for deploying
-        generalist robots in the real world.</p>
-        <p>I don't love research statements like this, since they obscure how excited I am about pretty much
-        everything else. I'm also really interested in dexterity, sensing, full-stack robotics, generative modeling
-        for robotics, and much more. If you want someone to talk about any of it with, I'm always down to chat and
-        learn, so reach out!</p>
-        <p>I've also spent two summers as a software engineering intern at Amazon, and I've been a teaching
+        <p>I work with <a href="https://homes.cs.washington.edu/~abhgupta/">Abhishek Gupta</a> in the
+        <a href="https://weirdlab.cs.washington.edu/">WEIRD Lab</a> at UW. I'm interested in improving pretrained robot
+        policies with real-world reinforcement learning, specifically pretraining that preserves the behavioral
+        coverage RL needs to find better behaviors, and RL algorithms that decide how far to depart from pretrained
+        behaviors and extract more learning signal from each physical interaction.
+        Previously, I spent two summers as a software engineering intern at Amazon, and I've been a teaching
         assistant for UW's CSE 351.</p>`,
     },
   },
@@ -88,8 +83,8 @@ export const SECTIONS = [
     items: [
       {
         id: 'learning-flows',
-        title: 'Flow Pretraining',
-        tagline: 'Regularization for efficient downstream steering',
+        title: 'Lipschitz-Regularized Pretraining for Efficient Downstream Finetuning',
+        authors: 'Shubham Mittal*, Yunchu Zhang*, <strong>Waleed Yagoub</strong>*, William Huey, Zev Alvidrez, Kanta Hamasaki, Andrew Wagenmaker, Abhishek Gupta',
         summary: '<strong>In submission, RSS 2027 · CoRL 2026 2x Workshop Orals</strong>',
         page: {
           title: 'Learning Flows for Efficient Policy Finetuning',
@@ -112,8 +107,8 @@ export const SECTIONS = [
       },
       {
         id: 'dsrl',
-        title: 'DSRL',
-        tagline: 'Steering diffusion policies with latent space RL',
+        title: 'Steering Your Diffusion Policy with Latent Space Reinforcement Learning',
+        authors: 'Andrew Wagenmaker, Mitsuhiko Nakamoto, Yunchu Zhang, Seohong Park, <strong>Waleed Yagoub</strong>, Anusha Nagabandi, Abhishek Gupta, Sergey Levine',
         summary: '<strong>CoRL 2025 Oral</strong>, <strong>Best Paper Finalist</strong>',
         page: {
           title: 'Steering Your Diffusion Policy with Latent Space Reinforcement Learning',
@@ -131,25 +126,6 @@ export const SECTIONS = [
             diffusion policies, ran the real-world RL experiments, and ran MuJoCo benchmarks against DPPO.</p>`,
         },
       },
-      {
-        id: 'human-video',
-        title: 'Robot Control from Human Video',
-        tagline: 'Flow matching from human motion to robot actions',
-        page: {
-          meta: 'Project · Simulation',
-          body: `
-            <p>Flow matching usually starts from noise. I was curious what happens if you start from something
-            more meaningful instead: if the source distribution is human video or keypoints, can you flow directly
-            into the distribution of robot actions?</p>
-            <p>I explored this in simulation over a few months, collecting humanoid teleoperation data as the
-            starting point. It showed promising results but generalized poorly. With how fast I can iterate now,
-            it's an idea I'd love to have pushed further.</p>
-            <p>The bigger picture I had in mind: give a generative model like Nano Banana an image of a live scene,
-            have it imagine a video of the task being done, then flow from that video to the actions that carry it
-            out. A few months later NVIDIA released <a href="https://arxiv.org/abs/2602.15922">DreamZero</a>, which was a nice sign I'd picked a problem worth
-            solving. Oh well, what could have been!</p>`,
-        },
-      },
     ],
   },
   {
@@ -157,30 +133,39 @@ export const SECTIONS = [
     // one entry per role; add another company by copying an entry
     items: [
       {
-        id: 'amazon',
+        id: 'amazon-2026',
         title: 'Amazon',
         tagline: 'Software Development Engineer Intern',
-        summary: "Summers '25 and '26 · Seattle",
+        summary: "Summer '26 · Seattle",
         page: {
           title: 'Amazon',
-          meta: "Software Development Engineer Intern · Summers '25 and '26",
+          meta: "Software Development Engineer Intern · Summer '26",
           facts: [
             ['Role', 'Software Development Engineer Intern'],
             ['Location', 'Seattle'],
-            ['When', "Summers '25 and '26"],
+            ['When', "Summer '26"],
           ],
           body: `
-            <h3>2026: an agent for merchants</h3>
-            <p>I designed, built, and released an agent that lets 100,000+ merchants query, create, and modify data
-            on Amazon Supply Chain Services' core platform, which powers 150+ systems. It handles validation and
-            security itself, so common support requests no longer need an account manager, product manager, or engineer.</p>
-            <p>To ground its answers I built a self-updating vector knowledge base, which I released as a service other
-            Amazon agents now use. I also built its debugging, tracing, and evaluation infrastructure, and an MCP server
-            entry point for onboarding new tools.</p>
-            <h3>2025: serial-number ingestion</h3>
-            <p>I built the core ingestion API behind serial-number tracking for 140 million item enrollments. Moving to
-            asynchronous streaming, parallel execution, and batching on AWS Lambda and DynamoDB cut ingestion from about
-            four hours to twenty seconds.</p>`,
+            <p>I built an agent that lets 100,000+ merchants query and modify data on Amazon Supply Chain Services'
+            core platform.</p>`,
+        },
+      },
+      {
+        id: 'amazon-2025',
+        title: 'Amazon',
+        tagline: 'Software Development Engineer Intern',
+        summary: "Summer '25 · Seattle",
+        page: {
+          title: 'Amazon',
+          meta: "Software Development Engineer Intern · Summer '25",
+          facts: [
+            ['Role', 'Software Development Engineer Intern'],
+            ['Location', 'Seattle'],
+            ['When', "Summer '25"],
+          ],
+          body: `
+            <p>I built the ingestion API behind serial-number tracking for 140 million items, cutting ingestion
+            from about four hours to twenty seconds.</p>`,
         },
       },
     ],
@@ -205,10 +190,8 @@ export const SECTIONS = [
             ['Office hours', '100+ sessions'],
           ],
           body: `
-            <p>I taught weekly sections of about 30 students on C, assembly, computer architecture, memory management,
-            debugging, processes, and concurrency, and I prepared and delivered a full course lecture.</p>
-            <p>Outside of section I held 100+ tutoring and office-hour sessions, built Docker-based autograder
-            environments, maintained course infrastructure, and mentored incoming TAs.</p>`,
+            <p>I taught weekly sections of about 30 students on C, assembly, computer architecture, memory, and
+            concurrency, delivered a full course lecture, held 100+ office-hour sessions, and mentored incoming TAs.</p>`,
         },
       },
       {
@@ -220,33 +203,24 @@ export const SECTIONS = [
           meta: "Team Captain, Mentor · '19 – '23 · <strong>3x World Championship Qualifier</strong>",
           facts: [['Role', 'Team Captain, Mentor'], ['Captain', "'21 – '22"], ['Location', 'Bay Area'], ['When', "'19 – '23"], ['Global rank', '26th of ~8,000 teams']],
           body: `
-            <p>I'm leaving out four years' worth of detail here, but this was my life all through high school.</p>
-            <p>I had the opportunity to lead our FTC team, and we did very well without the external mentors and
-            parent contributions many other teams rely on. I was lucky to lead a group of genuinely passionate people,
-            who have gone on to do really impressive things with their lives. Through the competition I
-            also got to work with and meet some incredible competitors, who I'm sure are doing impressive things too.</p>
-            <p>In my senior year, two of my best friends and I had promised each other we'd do FRC together, so we
-            did, and the team was just the three of us. In that one season we made it to the Silicon Valley Regional
-            final (the video has about 8,000 views on YouTube) and went on to the World Championship. I made so many
-            good memories that year.</p>
-            <p>This is also where my love of teaching comes from. FTC was a great opportunity to do outreach: working
-            with professional companies and organizations to put on thoughtful events that reached thousands of
-            students in regions around the world. I'm still really interested in mentoring teams and students who
-            are excited about robotics.</p>`,
+            <p>I captained our FTC team, which did very well without the external mentors many teams rely on, and in
+            my senior year two friends and I formed a three-person FRC team that made the World Championship.</p>`,
         },
       },
     ],
   },
   {
     id: 'fun', title: 'Just for fun', icon: 'sparkle', place: 'fun',
+    hidden: true,   // off the page for now
     intro: "Things I like when I'm not training policies.",
     items: [
       {
         id: 'images',
         title: 'A few of my favorite images',
+        collapsed: true,
         page: {
-          body: `<div class="image-grid">${GALLERY.map(([key, caption]) => `
-            <figure><img src="img/gallery/${key}.jpg" alt="${caption.replace(/"/g, '&quot;')}" loading="lazy" /><figcaption>${caption}</figcaption></figure>`).join('')}
+          body: `<div class="image-grid">${GALLERY.map(([key, caption, y = 50]) => `
+            <figure><img src="img/gallery/${key}.jpg" style="object-position: 50% ${y}%" alt="${caption.replace(/"/g, '&quot;')}" loading="lazy" /><figcaption>${caption}</figcaption></figure>`).join('')}
           </div>`,
         },
       },
@@ -254,6 +228,7 @@ export const SECTIONS = [
   },
   {
     id: 'blog', title: 'Thoughts & Ideas', icon: 'pen', place: 'blog',
+    hidden: true,   // off the page for now
     intro: 'Notes and writing.',
     items: [],
     empty: 'No posts yet.',

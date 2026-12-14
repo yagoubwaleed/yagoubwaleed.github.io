@@ -1,5 +1,5 @@
-// One centred page: the welcome, then every section laid out in full, one after another.
-// ?p=section or ?p=section/item scrolls straight to that section or item.
+// One page: the gallery across the top, the welcome and About, then each section's handwritten
+// title over a short listing of its entries.
 import { PROFILE, SECTIONS, GALLERY } from './content.js';
 
 const page = document.getElementById('page');
@@ -10,51 +10,62 @@ const hand = (key, text, scale) => {
   const [w, h] = TITLES[key];
   return `<span class="hw" role="img" aria-label="${text}" style="--src: url(img/titles/${key}.png); width: ${Math.round(w * scale)}px; height: ${Math.round(h * scale)}px"></span>`;
 };
-const ARROW = '<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 8.5l5-5M4 3.5h4.5V8"/></svg>';
 const external = (href) => /^(https?:|mailto:)/.test(href);
+const ARROW = '<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 8.5l5-5M4 3.5h4.5V8"/></svg>';
+const link = (label, href) => external(href)
+  ? `<a href="${href}"${href.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${label}${ARROW}</a>`
+  : `<a href="${href}">${label}</a>`;
+const linkRow = (links) => links.length ? `<p class="links">${links.map(({ label, href }) => link(label, href)).join('')}</p>` : '';
+const sectionTitle = (s) => TITLES[s.id] ? hand(s.id, s.title, Math.min(0.26, 250 / TITLES[s.id][0])) : s.title;
+const name = (it) => `${it.title}${it.tagline ? `<span class="entry-tag">: ${it.tagline}</span>` : ''}`;
+const ABOUT = SECTIONS.find((s) => s.id === 'about');
 
-// the body of a section or item: subtitle, link buttons, facts table, text
-function pageBody({ meta, pills = [], facts = [], body = '' }) {
+// An entry: title, authors, venue line, links. Roles also show their write-up; papers stop at the links.
+// Only the image grid opens on a click.
+function entry(s, it) {
+  if (it.collapsed) return `
+    <details class="entry fold" data-route="${s.id}/${it.id}">
+      <summary class="entry-title">${name(it)}</summary>
+      <div class="fold-body">${it.page.body}</div>
+    </details>`;
+  const p = it.page || {};
   return `
-    ${meta ? `<p class="meta">${meta}</p>` : ''}
-    ${pills.length ? `<div class="pills">${pills.map((p) => `
-      <a class="pill${p.primary ? ' primary' : ''}" href="${p.href}"${external(p.href) && !p.href.startsWith('mailto:') ? ' target="_blank" rel="noopener"' : ''}>
-        ${p.label}${external(p.href) ? ARROW : ''}</a>`).join('')}</div>` : ''}
-    ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
-    ${body ? `<div class="body">${body}</div>` : ''}`;
-}
-
-function itemRow(s, it) {
-  return `
-    <article class="item" data-route="${s.id}/${it.id}">
-      <h3 class="item-head">
-        <span class="item-title">${it.title}</span>${it.tagline ? `<span class="item-tag">: ${it.tagline}</span>` : ''}
-        ${it.summary ? `<span class="item-sum">${it.summary}</span>` : ''}
-      </h3>
-      <div class="item-body">${it.page ? pageBody(it.page) : ''}</div>
+    <article class="entry" data-route="${s.id}/${it.id}">
+      <div>
+        <h3 class="entry-title">${name(it)}</h3>
+        ${it.authors ? `<p class="entry-line">${it.authors}${it.authors.includes('*') ? ' (* Denotes equal contribution, in no particular order)' : ''}</p>` : ''}
+        ${it.summary ? `<p class="entry-line">${it.summary}</p>` : p.meta ? `<p class="entry-line">${p.meta}</p>` : ''}
+        ${linkRow(p.pills || [])}
+        ${p.body && !it.authors ? `<div class="body">${p.body}</div>` : ''}
+      </div>
     </article>`;
 }
 
-function sectionRow(s) {
-  const inner = s.page
-    ? pageBody(s.page)
-    : `${s.intro ? `<p class="lede">${s.intro}</p>` : ''}
-       ${s.items.length ? s.items.map((it) => itemRow(s, it)).join('') : `<p class="empty">${s.empty || 'Nothing here yet.'}</p>`}`;
+function section(s) {
   return `
     <section class="section" id="${s.id}">
-      <h2 class="section-head">${TITLES[s.id] ? hand(s.id, s.title, 0.22) : s.title}</h2>
-      <div class="section-body">${inner}</div>
+      <h2 class="section-head">${sectionTitle(s)}</h2>
+      <div>
+        ${s.intro ? `<p class="lede">${s.intro}</p>` : ''}
+        ${s.items.length ? s.items.map((it) => entry(s, it)).join('') : `<p class="empty">${s.empty || 'Nothing here yet.'}</p>`}
+      </div>
     </section>`;
 }
 
 page.innerHTML = `
   <figure class="gallery"><img alt="" /><figcaption></figcaption></figure>
-  <div class="masthead">
-    <h1 class="name">${hand('name', PROFILE.name, 0.3)}</h1>
-    <div class="hello" aria-hidden="true"><img class="globe" src="img/globe.png" alt="" width="44" height="44" /><img class="einstein" src="img/einstein.png" alt="" height="48" /></div>
-  </div>
-  <div class="intro">${PROFILE.intro.map((l) => `<p>${l}</p>`).join(' ')}</div>
-  <div class="sections">${SECTIONS.map(sectionRow).join('')}</div>`;
+  <header>
+    <div class="masthead">
+      <h1 class="name">${hand('name', PROFILE.name, 0.3)}</h1>
+      <div class="hello" aria-hidden="true"><img class="globe" src="img/globe.png" alt="" width="44" height="44" /><img class="einstein" src="img/einstein.png" alt="" height="48" /></div>
+    </div>
+    <div>
+      <div class="intro">${PROFILE.intro.map((l) => `<p>${l}</p>`).join(' ')}</div>
+      <div class="body">${ABOUT.page.body}</div>
+      ${linkRow(ABOUT.page.pills)}
+    </div>
+  </header>
+  ${SECTIONS.filter((s) => s !== ABOUT && !s.hidden).map(section).join('')}`;
 
 // the banner: flick through the gallery, holding still while hovered. Each image is fetched
 // ahead of its turn, and the flicker only moves on to images that have finished loading.
@@ -63,7 +74,7 @@ page.innerHTML = `
   const slow = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ready = [];
   let i = 0, held = false;
-  const show = ([key, caption]) => { img.src = `img/gallery/${key}.jpg`; img.alt = caption; cap.textContent = caption; };
+  const show = ([key, caption, y = 50]) => { img.src = `img/gallery/${key}.jpg`; img.style.objectPosition = `50% ${y}%`; img.alt = caption; cap.textContent = caption; };
   GALLERY.forEach((g, n) => {
     const pre = new Image();
     pre.onload = () => { ready[n] = true; if (n === 0) show(g); };
@@ -80,7 +91,16 @@ page.innerHTML = `
   }, slow ? 4000 : 300);
 }
 
-// scroll to whatever the address points at
+// ?p=section scrolls to that section; ?p=section/item to that entry
 const [ps, pi] = (new URLSearchParams(location.search).get('p') || '').split('/');
-const target = (pi && page.querySelector(`.item[data-route="${ps}/${pi}"]`)) || (ps && document.getElementById(ps));
-if (target) target.scrollIntoView({ block: 'start' });
+const target = (pi && page.querySelector(`.entry[data-route="${ps}/${pi}"]`)) || (ps && document.getElementById(ps));
+if (target) {
+  if (target.tagName === 'DETAILS') target.open = true;
+  target.scrollIntoView({ block: 'start' });
+}
+// opening the image grid glides it into view
+page.addEventListener('toggle', (e) => {
+  if (!e.target.open || !e.target.matches('details.fold')) return;
+  const slow = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  e.target.scrollIntoView({ behavior: slow ? 'auto' : 'smooth', block: 'start' });
+}, true);
