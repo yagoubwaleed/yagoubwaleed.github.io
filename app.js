@@ -70,23 +70,34 @@ page.innerHTML = `
 // the banner: flick through the gallery, holding still while hovered. Each image is fetched
 // ahead of its turn, and the flicker only moves on to images that have finished loading.
 {
-  const fig = page.querySelector('.gallery'), img = fig.querySelector('img'), cap = fig.querySelector('figcaption');
+  const fig = page.querySelector('.gallery'), cap = fig.querySelector('figcaption');
+  let img = fig.querySelector('img');
   const slow = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // each image keeps its own element, so its src and framing swap in together
+  const frames = GALLERY.map(([key, caption, y = 50]) => {
+    const el = new Image();
+    el.src = `img/gallery/${key}.jpg`; el.alt = caption; el.style.objectPosition = `50% ${y}%`;
+    return el;
+  });
   const ready = [];
-  let i = 0, held = false;
-  const show = ([key, caption, y = 50]) => { img.src = `img/gallery/${key}.jpg`; img.style.objectPosition = `50% ${y}%`; img.alt = caption; cap.textContent = caption; };
-  GALLERY.forEach((g, n) => {
-    const pre = new Image();
-    pre.onload = () => { ready[n] = true; if (n === 0) show(g); };
-    pre.src = `img/gallery/${g[0]}.jpg`;
+  let i = 0, held = false, busy = false;
+  // wait until the frame is decoded (a background tab drops decoded images) before swapping it in
+  const show = (n) => {
+    busy = true;
+    frames[n].decode().then(() => {
+      i = n; img.replaceWith(frames[n]); img = frames[n]; cap.textContent = GALLERY[n][1];
+    }, () => { ready[n] = false; }).finally(() => { busy = false; });
+  };
+  frames.forEach((el, n) => {
+    el.onload = () => { ready[n] = true; if (n === 0) show(0); };
   });
   fig.addEventListener('mouseenter', () => { held = true; });
   fig.addEventListener('mouseleave', () => { held = false; });
   setInterval(() => {
-    if (held || document.hidden) return;
+    if (held || busy || document.hidden) return;
     for (let step = 1; step <= GALLERY.length; step++) {
       const n = (i + step) % GALLERY.length;
-      if (ready[n]) { i = n; show(GALLERY[n]); return; }
+      if (ready[n]) { show(n); return; }
     }
   }, slow ? 4000 : 300);
 }

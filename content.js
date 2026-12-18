@@ -203,8 +203,9 @@ export const SECTIONS = [
           meta: "Team Captain, Mentor · '19 – '23 · <strong>3x World Championship Qualifier</strong>",
           facts: [['Role', 'Team Captain, Mentor'], ['Captain', "'21 – '22"], ['Location', 'Bay Area'], ['When', "'19 – '23"], ['Global rank', '26th of ~8,000 teams']],
           body: `
-            <p>I captained our FTC team, which did very well without the external mentors many teams rely on, and in
-            my senior year two friends and I formed a three-person FRC team that made the World Championship.</p>`,
+            <p>I led my high school FTC team, which ranked 26th of ~8,000 teams globally, and in my senior year formed a
+            three-person FRC team with two friends that reached the Silicon Valley Regional final and the World
+            Championship.</p>`,
         },
       },
     ],
