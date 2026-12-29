@@ -55,12 +55,14 @@ function section(s) {
 page.innerHTML = `
   <figure class="gallery"><img alt="" /><figcaption></figcaption></figure>
   <header>
-    <div class="masthead">
-      <h1 class="name">${hand('name', PROFILE.name, 0.3)}</h1>
-      <div class="hello" aria-hidden="true"><img class="globe" src="img/globe.png" alt="" width="44" height="44" /><img class="einstein" src="img/einstein.png" alt="" height="48" /></div>
+    <div class="ident">
+      <img class="portrait" src="img/portrait.png" alt="Portrait of ${PROFILE.name}" width="300" height="300" />
+      <div>
+        <div class="masthead"><h1 class="name">${hand('name', PROFILE.name, 0.3)}</h1></div>
+        <div class="intro">${PROFILE.intro.map((l) => `<p>${l}</p>`).join(' ')}</div>
+      </div>
     </div>
     <div>
-      <div class="intro">${PROFILE.intro.map((l) => `<p>${l}</p>`).join(' ')}</div>
       <div class="body">${ABOUT.page.body}</div>
       ${linkRow(ABOUT.page.pills)}
     </div>
